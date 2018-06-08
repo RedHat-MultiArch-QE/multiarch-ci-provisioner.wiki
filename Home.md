@@ -30,7 +30,7 @@ To help with this step, there is a shell script you can run to generate a keytab
 $ bash install/secrets/generate_secrets.sh
 ```
 
-### Full Installat
+### Full Installation
 1. Create a standalone VM or spin up a host from Beaker. Supported OS's are Fedora, CentOS 7 and RHEL 7.
 2. Create or update the inventory file (`install/ansible/default.inventory`) to point to your target host (created in step 1) as shown below.
 ```
