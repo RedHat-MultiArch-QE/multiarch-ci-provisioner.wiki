@@ -12,7 +12,8 @@ The first step to using the Multi-Arch CI Provisioner installation. There are th
 > Supports internal x86_64 hosts running Fedora, RHEL 7, or CentOS 7.
 
 Additionally, a cluster with Jenkins master installed can be connected to an external Jenkins master to enable it to provisioner multi-arch slaves from RedHat's beaker instance.
-Instructions for doing this are described in [[Configuring an External Jenkins]].
+Instructions for doing this are described in [[Configuring an External Jenkins Master]].
+> Supports internal Jenkins masters only.
 
 ### Installing the Prerequisites
 You can start the install process by installing Ansible and git on the host you'll be running the installation from. The following shell commands can be used to install Ansible and git and clone down the provisioner repository.
