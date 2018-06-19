@@ -30,66 +30,27 @@ If the target host for your installation is localhost, no modifications need to 
 If you play on using beaker to provision hosts, you'll need to use a name (or IP) that beaker knows about.
 > While names like `centos@10.8.25.48` are valid inventory file syntax, our plays depend on the inventory hostname being clean of user specifications. If you need to specify a user for the play please override the ansible_user variable as shown above.
 
-### Setting the Installation Options
-The multiarch-ci-provisioner is capable installing only specific components as well as overriding other user variables. You can find the configurations file at `install/ansible/group_vars/openshift_master.yml`.
+#### Installation Options
+The multiarch-ci-provisioner is capable installing only specific components. You can find the configurations file at `install/ansible/group_vars/openshift_master.yml`.
 
-The default configuration is as follows:
-```
-# For openshift cluster deployment
-deploy_cluster: true
-# For multiarch-qe provisioner deployment
-deploy_provisioner: true
-
-# openshift configuration options
-openshift_master_external_ip: "{{ (inventory_hostname is match('(?:[0-9]{1,3}\\.){3}[0-9]{1,3}')) | ternary(inventory_hostname, ansible_default_ipv4.address) }}"
-openshift_master_hostname: "{{ (inventory_hostname == 'localhost') | ternary(openshift_master_external_ip, inventory_hostname) }}"
-openshift_master_fqdn: "{{ openshift_master_external_ip }}.xip.io }}"
-openshift_host_data_dir: /var/lib/origin/local
-openshift_install_mode: binary
-
-# container template locations
-templates_dir: "{{ playbook_dir }}/../../templates"
-jenkins_template_path: "{{ templates_dir }}/jenkins-persistent.yml"
-provisioner_template_path: "{{ templates_dir }}/provisioner.yml"
-
-# github repositories
-github_clone_org: redhat-multiarch-qe
-github_repo_ref: v1.0
-
-# openshift_urls
-openshift_version: 3.9.0
-openshift_3_9_0_id: 191fece
-openshift_3_7_2_id: 282e43f
-openshift_3_7_1_id: ab0f056
-openshift_3_7_0_id: 7ed6862
-openshift_3_6_1_id: 008f2d5
-openshift_3_6_0_id: c4dd4cf
-openshift_id: "{{ lookup('vars', 'openshift_' + openshift_version | replace('.', '_') + '_id') }}"
-openshift_download_url: https://github.com/openshift/origin/releases/download/v{{ openshift_version }}/openshift-origin-client-tools-v{{ openshift_version }}-{{ openshift_id }}-linux-64bit.tar.gz
-
-# kerberos and beaker credentials
-credentials_dir: "{{ playbook_dir }}/../../credentials"
-secrets_dir: "{{ playbook_dir }}/../secrets"
-kerberos_keytab_path: "{{ credentials_dir }}/{{ kerberos_principal }}.keytab"
-beaker_private_key_path: "{{ credentials_dir }}/id_rsa"
-beaker_public_key_path: "{{ credentials_dir }}/id_rsa.pub"
-```
-While power users may be interested in overriding additional variables, for most users, the only variables worth investigating are the following:
+For most users, the only variables you may want to override are the following:
 ```
 # For openshift cluster deployment
 deploy_cluster: true
 # For multiarch-qe provisioner deployment
 deploy_provisioner: true
 ```
+##### Installing a Single Node OpenShift Cluster Only
 If you just want to install a single node OpenShift cluster without deploying the provisioner, you should set `deploy_cluster` to `true` and `deploy_provisioner` to false.
 
+##### Installing Provisioner on an Existing Cluster
 If you want to install the provisioner on an existing OpenShift cluster, you should set `deploy_cluster` to `false` and `deploy_provisioner` to `true`.
 
+##### Full Installation
 For a full installation, both variables should be set to `true`.
 
 ### Creating and Preparing Secrets
-The easiest way to complete the install playbook is to pre-install the "secrets".
-Basically, in the multiarch-ci-provisioner directory, you want to preload the following files in a directory called `credentials`.
+If you plan on installing the provisioner, you'll need to pre-install the "secrets" that it uses to authenticate with beaker and provisioned hosts. In the `credentials` directory, you want to preload the following files.
 * id_rsa  
 * id_rsa.pub  
 * [kerberos-principal-name].keytab  
@@ -103,26 +64,18 @@ To help with this step, there is a shell script you can run to generate a keytab
 $ bash install/secrets/generate_secrets.sh
 ```
 
-#### Installing a Single Node OpenShift Cluster via Ansible
+Once you're done creating the ssh keys, you want to upload the public key you'll be using to beaker: https://beaker.engineering.redhat.com/prefs/#ssh-public-keys
+
+> Ensure you're logged into beaker as the same Kerberos service principal that you're using a keytab for before uploading this key! You can authenticate as the user by using kinit with your keytab prior to going to the beaker web portal.
+
+#### Running the Installer
 Now that you've configured the playbook to suit your installation needs, it's time to run the installation!
 ```
 $ cd install/ansible
 $ ansible-playbook -K -i [inventory-file-name] install.yml
 ```
+Now just follow the steps for the provisioner install until it completes. Your provisioning cluster should install without errors. Happy testing!
 
-### Full Installation
-1. Create a standalone VM or spin up a host from Beaker. Supported OS's are Fedora, CentOS 7 and RHEL 7.
-2. Create or update the inventory file (`install/ansible/default.inventory`) to point to your target host (created in step 1) as shown below.
-```
-[openshift_master]
-fully-qualified-domain-name/Public IP
-```
-3. Run the Ansible installer.
-```
-$ cd install/ansible
-$ ansible-playbook -K -i default.inventory install.yml
-```
-4. Follow the steps for the provisioner install until it completes! Hooray, your provisioning cluster should be installed.
 ## Running Your First Multi-Arch Test
 Now that you've installed the provisioner, you should be ready to use the environment to run multi-arch tests. By default, the provisioner installs the multiarch-ci-test-template on a Jenkins pod in your environment. Alternatively, you can hook up your new provisioning cluster to an existing Jenkins master.
 ### Multi-Arch CI Test Template
