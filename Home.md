@@ -7,15 +7,15 @@ The Multi-Arch CI Provisioner project supports a variety of usages. For that rea
 
 There are three main options for installation:
 1. Installation of a new single-node OpenShift cluster.
-> Supports internal and external x86_64 hosts running Fedora, RHEL 7 or CentOS 7.
+> Supports x86_64 hosts running Fedora, RHEL 7 or CentOS 7.
 2. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance.
-> Supports internal x86_64 clusters only.
+> Supports x86_64 clusters internal to RedHat only.
 3. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance on a new single-node OpenShift cluster.
-> Supports internal x86_64 hosts running Fedora, RHEL 7, or CentOS 7.
+> Supports x86_64 hosts running Fedora, RHEL 7, or CentOS 7 internal to RedHat only.
 
-Additionally, a cluster with Jenkins master installed can be connected to an external Jenkins master to enable it to provisioner multi-arch slaves from RedHat's beaker instance.
-Instructions for doing this are described in [[Configuring an External Jenkins Master]].
-> Supports internal Jenkins masters only.
+Additionally, a cluster with Jenkins master installed can be connected to a Jenkins master external to the cluster to enable it to provision multi-arch slaves from RedHat's beaker instance.
+Instructions for doing this are described in [[Configuring an Out-of-Cluster Jenkins Master]].
+> Supports Jenkins masters internal to RedHat only.
 
 ### Installing the Prerequisites
 The first step to using the Multi-Arch CI Provisioner is installing the prerequisites for running the installer on the host you'll be running the installation from. The following shell commands do exactly that by installing Ansible and git and then clone down the provisioner repository.
