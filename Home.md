@@ -49,8 +49,9 @@ If you want to install the provisioner on an existing OpenShift cluster, you sho
 ##### Full Installation
 For a full installation, both variables should be set to `true`.
 
-### Creating and Preparing Secrets
-If you plan on installing the provisioner, you'll need to pre-install the "secrets" that it uses to authenticate with beaker and provisioned hosts. In the `credentials` directory, you want to preload the following files.
+#### Creating and Preparing Secrets
+If you are not planning to install the provisioner, you can skip this section in its entirety.
+If you are planning on installing the provisioner, you'll need to pre-install the "secrets" that it uses to authenticate with beaker and provisioned hosts. In the `credentials` directory, you want to preload the following files.
 * id_rsa  
 * id_rsa.pub  
 * [kerberos-principal-name].keytab  
@@ -68,7 +69,7 @@ Once you're done creating the ssh keys, you want to upload the public key you'll
 
 > Ensure you're logged into beaker as the same Kerberos service principal that you're using a keytab for before uploading this key! You can authenticate as the user by using kinit with your keytab prior to going to the beaker web portal.
 
-#### Running the Installer
+### Running the Installer
 Now that you've configured the playbook to suit your installation needs, it's time to run the installation!
 ```
 $ cd install/ansible
