@@ -13,7 +13,7 @@ There are three main options for installation:
 3. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance on a new single-node OpenShift cluster.
 > Supports x86_64 hosts running Fedora, RHEL 7, or CentOS 7 internal to RedHat only.
 
-Additionally, a cluster with Jenkins master installed can be connected to a Jenkins master external to the cluster to enable it to provision multi-arch slaves from RedHat's beaker instance.
+Additionally, a cluster with Jenkins master and provisioner installed can be connected to a Jenkins master external to the cluster to enable it to provision multi-arch slaves from RedHat's beaker instance.
 Instructions for doing this are described in [[Configuring a Jenkins Master External to Cluster]].
 > Supports Jenkins masters internal to RedHat only.
 
