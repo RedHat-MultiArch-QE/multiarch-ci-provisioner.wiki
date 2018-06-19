@@ -131,13 +131,13 @@ It is recommended that the key pair be used only to connect your Jenkins node to
 ### Cinch Configuration
 Depending on whether the Jenkins instance is run in an OpenShift cluster, you'll need to override the following variables to connect via JSwarm.
 1. Jenkins Master URL
-Name: `JENKINS_MASTER_URL`
-Description `The URL belonging of the Jenkins master.`
-Type: `URL`
+* Name: `JENKINS_MASTER_URL`
+* Description `The URL belonging of the Jenkins master.`
+* Type: `URL`
 2. JSWARM Extra Arguments
-Name: `JSWARM_EXTRA_ARGS`
-Description: `In the case of running Jenkins in an OpenShift cluster, you'll first want to expose the JNLP port by creating a route object for the JNLP service. From there, this should be set to '-tunnel routeURL'.`
-Type: `JSWARM Parameters`
+* Name: `JSWARM_EXTRA_ARGS`
+* Description: `In the case of running Jenkins in an OpenShift cluster, you'll first want to expose the JNLP port by creating a route object for the JNLP service. From there, this should be set to '-tunnel routeURL'.`
+* Type: `JSWARM Parameters`
 
 ### OpenShift Service Account
 The OpenShift service account used to run the provisioner container image needs to have permission to run containers as root. This can be done by giving the service account access to the OpenShift `anyuid` SCC. In a full install, the Jenkins service account is given these elevated privileges. The step that must be done beyond this in Jenkins is to ensure that the OpenShift oauth token being used to connect to the OpenShift cluster is the Jenkins service account token.
