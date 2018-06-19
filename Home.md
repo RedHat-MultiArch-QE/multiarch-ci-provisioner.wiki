@@ -92,9 +92,8 @@ Now just follow the steps for the provisioner install until it completes. Your p
 ## Running Your First Multi-Arch Test
 Now that you've installed the provisioner, you should be ready to use the environment to run multi-arch tests. By default, the provisioner installs the multiarch-ci-test-template on a Jenkins pod in your environment. Alternatively, you can hook up your new provisioning cluster to an existing Jenkins master.
 ### Multi-Arch CI Test Template
-Documentation for the test template lives here. This is the bread and butter of how to "use" our setup when you have it installed.
-https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki
+Documentation for the test template lives [[on the Test Template Github wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]]. This is the bread and butter of how to "use" our setup when you have it installed.
+
 
 ### Other Documentation
-Documentation for the library lives here. You can think of the library as the API that the test template calls into to get the resources from the provisioner.
-https://github.com/RedHat-MultiArch-QE/multiarch-ci-libraries/wiki
+Documentation for the library lives [[on the Libraries Github wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-libraries/wiki]]. You can think of the library as the API that the test template calls into to get the resources from the provisioner.
