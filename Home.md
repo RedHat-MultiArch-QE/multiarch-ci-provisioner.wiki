@@ -12,6 +12,7 @@ $ sudo yum install ansible git -y
 $ git clone https://github.com/Redhat-MultiArch-QE/multiarch-ci-provisioner
 $ cd multiarch-ci-provisioner
 $ git checkout v1.0
+$ cd install/ansible
 ```
 
 ### Creating and Preparing Secrets
