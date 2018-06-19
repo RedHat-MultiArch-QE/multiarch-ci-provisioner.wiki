@@ -3,7 +3,9 @@ The RedHat Multi-Arch QE provisioner project is an effort to provide Jenkins CI 
 > This documentation describes installation and usages for the Multi-Arch CI Provisioner version v1.0. This page will always target the latest release.
 
 ## Getting Started
-The first step to using the Multi-Arch CI Provisioner installation. There are three main options for installation:
+The Multi-Arch CI Provisioner project supports a variety of usages. For that reason we have designed the installation playbook to be flexible enough to meet most needs. Outlined below are the basic options for installation, and in which environments they are supported.
+
+There are three main options for installation:
 1. Installation of a new single-node OpenShift cluster.
 > Supports internal and external x86_64 hosts running Fedora, RHEL 7 or CentOS 7.
 2. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance.
@@ -16,7 +18,7 @@ Instructions for doing this are described in [[Configuring an External Jenkins M
 > Supports internal Jenkins masters only.
 
 ### Installing the Prerequisites
-You can start the install process by installing Ansible and git on the host you'll be running the installation from. The following shell commands can be used to install Ansible and git and clone down the provisioner repository.
+The first step to using the Multi-Arch CI Provisioner is installing the prerequisites for running the installer on the host you'll be running the installation from. The following shell commands do exactly that by installing Ansible and git and then clone down the provisioner repository.
 ```
 $ sudo yum install ansible git -y
 $ git clone https://github.com/Redhat-MultiArch-QE/multiarch-ci-provisioner
@@ -24,22 +26,6 @@ $ cd multiarch-ci-provisioner
 $ git checkout v1.0
 ```
 ### Configuring the Installation Playbook
-#### Setting the target host(s)
-The first step to running the provisioner is to set the target host(s) for your play. Hosts are consumed as an [[Ansible inventory file|https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html]]. We provide a default inventory file by default at `install/ansible/default.inventory`.
-
-The default inventory file looks like so:
-```
-[openshift_master]
-localhost
-```
-If the target host for your installation is localhost, no modifications need to be made. However, if you're planning to run this playbook on a remote host you'll want to update the targets for `[openshift_master]` to be an FQDN or public IP for the server.
-```
-[openshift_master]
-10.8.25.48 ansible_user=centos
-```
-If you play on using beaker to provision hosts, you'll need to use a name (or IP) that beaker knows about.
-> While names like `centos@10.8.25.48` are valid inventory file syntax, our plays depend on the inventory hostname being clean of user specifications. If you need to specify a user for the play please override the ansible_user variable as shown above.
-
 #### Installation Options
 As described above, the installation playbook is capable of three different installation types. You can configure which installation you desire by modifying the configuration file at `install/ansible/group_vars/openshift_master.yml`.
 
@@ -58,6 +44,22 @@ If you want to install the provisioning environment on an existing OpenShift clu
 
 ##### Full Installation
 For a full installation, both variables should be set to `true`. This will create a new single-node OpenShift cluster, and install the Jenkins master capable of multi-arch provisioning on it.
+
+#### Setting the target host(s)
+The first step to running the provisioner is to set the target host(s) for your play. Hosts are consumed as an [[Ansible inventory file|https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html]]. We provide a default inventory file by default at `install/ansible/default.inventory`.
+
+The default inventory file looks like so:
+```
+[openshift_master]
+localhost
+```
+If the target host for your installation is localhost, no modifications need to be made. However, if you're planning to run this playbook on a remote host you'll want to update the targets for `[openshift_master]` to be an FQDN or public IP for the server.
+```
+[openshift_master]
+10.8.25.48 ansible_user=centos
+```
+If you play on using beaker to provision hosts, you'll need to use a name (or IP) that beaker knows about.
+> While names like `centos@10.8.25.48` are valid inventory file syntax, our plays depend on the inventory hostname being clean of user specifications. If you need to specify a user for the play please override the ansible_user variable as shown above.
 
 #### Creating and Preparing Secrets
 If you are not planning to provision slaves from beaker, you can skip this section in its entirety.
