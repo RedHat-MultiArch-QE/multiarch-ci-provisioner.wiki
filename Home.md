@@ -1,9 +1,9 @@
 The RedHat Multi-Arch QE provisioner project is an effort to provide Jenkins CI users with an easy way build and test packages across all architectures. It is meant to go hand in hand with the multiarch-test-template project so that users can get up and running with their tests quickly. Currently, this project is only expected to work in RedHat's internal environment, we are making active progress towards supporting general usage.
 
-> This documentation is a work in progress for version v1.0. Please be aware that it may not work until the official release.
+> This documentation describes installation and usages for the Multi-Arch CI Provisioner version v1.0. This page will always target the latest release.
 
 ## Getting Started
-The first step to using the multiarch-ci-provisioner installation. There are two main options for installation: full installation or installation of OpenShift components into a preexisting cluster. Either option requires you to gather secrets before you can get started.
+The first step to using the Multi-Arch CI Provisioner installation. There are two main options for installation: full installation or installation of OpenShift components into a preexisting cluster. Either option requires you to gather secrets before you can get started.
 
 ### Installing the Prerequisites
 You can start the install process by installing Ansible and git on the host you'll be running the installation from. The following shell commands can be used to install Ansible and git and clone down the provisioner repository.
