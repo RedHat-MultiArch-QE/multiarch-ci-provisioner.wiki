@@ -5,11 +5,11 @@ The RedHat Multi-Arch QE provisioner project is an effort to provide Jenkins CI 
 ## Getting Started
 The first step to using the Multi-Arch CI Provisioner installation. There are three main options for installation:
 1. Installation of a new single-node OpenShift cluster.
-> Supports internal and external hosts running Fedora, RHEL 7 or CentOS 7.
+> Supports internal and external x86_64 hosts running Fedora, RHEL 7 or CentOS 7.
 2. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance.
-> Supports internal clusters only.
+> Supports internal x86_64 clusters only.
 3. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance on a new single-node OpenShift cluster.
-> Supports internal Fedora, RHEL 7, and CentOS 7 hosts only.
+> Supports internal x86_64 hosts running Fedora, RHEL 7, or CentOS 7.
 
 ### Installing the Prerequisites
 You can start the install process by installing Ansible and git on the host you'll be running the installation from. The following shell commands can be used to install Ansible and git and clone down the provisioner repository.
