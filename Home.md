@@ -87,15 +87,18 @@ Now that you've configured the playbook to suit your installation needs, it's ti
 $ cd install/ansible
 $ ansible-playbook -K -i [inventory-file-name] install.yml
 ```
-Now just follow the steps for the provisioner install until it completes. Your provisioning cluster should install without errors. The console should be available at `https://hostname:8443/console`. To login to the console, you can use the default account with username `developer` and password `developer`. The password can actually be any set of characters. From here you should find your Jenkins pod is installed in project redhat-multiarch-qe and has a service address like https://jenkins-redhat-multiarch-qe.[ip-address].xip.io. The login credentials for the Jenkins environment are the same as the the OpenShift console. For more information on your cluster, you can visit the [[Origin OC Cluster Up/Down Documentation|https://github.com/openshift/origin/blob/master/docs/cluster_up_down.md]]. Happy testing!
+Now just follow the steps for the provisioner install until it completes. Your provisioning cluster should install without errors. The console should be available at `https://hostname:8443/console`. To login to the console, you can use the default account with username `developer` and password `developer`. The password can actually be any set of characters. From here you should find your Jenkins pod is installed in project redhat-multiarch-qe and has a service address like `https://jenkins-redhat-multiarch-qe.[ip-address].xip.io`. The login credentials for the Jenkins environment are the same as the the OpenShift console. For more information on your cluster, you can visit the [[Origin OC Cluster Up/Down Documentation|https://github.com/openshift/origin/blob/master/docs/cluster_up_down.md]]. Happy testing!
 
 ## Running Your First Multi-Arch Test
-Now that you've installed the provisioner, you should be ready to use the environment to run multi-arch tests. By default, the provisioner installs the [[multiarch-ci-test-template|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]] on a Jenkins pod in your environment. To run it for the first time, you can simplly log in to the Jenkins environment, route to the job, and hit `Scan Multibranch Pipeline Now`. This will kick off your first multi-arch test.
+Now that you've installed the provisioner, you should be ready to use the environment to run multi-arch tests. By default, the provisioner installs the [[multiarch-ci-test-template|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]] on a Jenkins pod in your environment. To run it for the first time, you can simplly log in to the Jenkins environment, route to the job, and hit `Scan Multibranch Pipeline Now`. This will kick off your first multi-arch test!
 
-Alternatively, you can hook up your new provisioning cluster to an existing [[Jenkins master|Configuring a Jenkins Master External to Cluster]]. Once this is done, you can proceed to the [[Test Template wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]] to learn how to manually install and run your first multi-arch test.
+Alternatively, you can hook up your new provisioning cluster to an existing [[Jenkins master|Configuring a Jenkins Master External to Cluster]]. This is useful if you have a Jenkins master available through environments like Central CI. Once this is done, you can proceed to the [[Test Template wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]] to learn how to manually install and run your first multi-arch test.
 
 ### Multi-Arch CI Test Template
 Documentation for the test template lives on the [[Test Template wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]]. This is the bread and butter of how to "use" our setup when you have it installed.
 
 ### Other Documentation
 Documentation for the library lives on the [[Libraries wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-libraries/wiki]]. You can think of the library as the API that the test template calls into to get the resources from the provisioner.
+
+## Support
+If you're having trouble with any of the documentation, please email us at multiarch-qe@redhat.com for support.
