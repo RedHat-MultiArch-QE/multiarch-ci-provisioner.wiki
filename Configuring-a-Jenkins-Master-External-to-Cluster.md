@@ -46,7 +46,7 @@ Depending on whether the Jenkins instance is run in an OpenShift cluster, you'll
 * Description `The URL belonging of the Jenkins master.`
 * Type: `URL`
 2. JSWARM Extra Arguments
-> *Note* You only need to set this environment if your Jenkins environment is running in an OpenShift cluster.
+> You only need to set this environment if your Jenkins environment is running in an OpenShift cluster.
 * Name: `JSWARM_EXTRA_ARGS`
 * Description: `In the case of running Jenkins in an OpenShift cluster, you'll first want to expose the JNLP port by creating a route object for the JNLP service. From there, this should be set to '-tunnel routeURL'.`
 * Type: `JSWARM Parameters`
