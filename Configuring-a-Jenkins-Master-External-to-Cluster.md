@@ -1,11 +1,10 @@
 ## Jenkins Plugin Dependencies
-Beyond the your pre-installed Jenkins plugins, you'll need to install these to be able to connect to the provisioner and provisioned slaves.
-1. Pipeline
-2. AnsiColor
-3. Timestamper
-4. Self-Organizing Swarm Plugin
-5. RedHat CI Plugin
-6. Kubernetes Plugin
+Beyond the pre-installed Jenkins plugins, you'll need to install these to be able to connect to the provisioner and provisioned slaves.
+1. AnsiColor
+2. Timestamper
+3. Self-Organizing Swarm Plugin
+4. RedHat CI Plugin
+5. Kubernetes Plugin
 
 ## Configuring a Stand-Alone / Central CI Jenkins Master
 ### Retrieving A Central CI Master's Keytab
