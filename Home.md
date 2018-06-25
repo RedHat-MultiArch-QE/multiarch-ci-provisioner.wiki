@@ -73,6 +73,8 @@ If you are planning to provision slaves from beaker, you'll need to pre-install 
 To help with this step, there is a shell script you can run to generate a keytab and a keypair.
 *Note* This install script does not correctly handle the creation of the directory structure for Kerberos principal names with '/'s. (See the note above on how to fix this).
 
+Additionally, if you are planning to connect this provisioning cluster to a Jenkins master outside of the environment and/or a Central CI Jenkins master, you may want to retrieve the Central CI Jenkins Master keytab first, which is covered in [[Configuring a Jenkins Master External to Cluster]].
+
 ```
 $ bash install/secrets/generate_secrets.sh
 ```
