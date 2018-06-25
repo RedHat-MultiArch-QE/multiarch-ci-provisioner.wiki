@@ -68,13 +68,12 @@ If you are planning to provision slaves from beaker, you'll need to pre-install 
 * id_rsa.pub
 * [kerberos-principal-name].keytab
 
+Additionally, if you are planning to connect this provisioning cluster to a Jenkins master outside of the environment and/or a Central CI Jenkins master, you may want to retrieve the Central CI Jenkins Master keytab first, which is described [[here|Configuring a Jenkins Master External to Cluster#retrieving-a-central-ci-masters-keytab]].
+
 > Should your Kerberos principal name have '/' characters in its file name, you'll need to create a directory for all levels left of the '/'s. For example, a file called `jenkins/multi-arch/qe/keytab.keytab` would live in `credentials/jenkins/multi-arch/qe/keytab.keytab`.
 
 To help with this step, there is a shell script you can run to generate a keytab and a keypair.
 *Note* This install script does not correctly handle the creation of the directory structure for Kerberos principal names with '/'s. (See the note above on how to fix this).
-
-Additionally, if you are planning to connect this provisioning cluster to a Jenkins master outside of the environment and/or a Central CI Jenkins master, you may want to retrieve the Central CI Jenkins Master keytab first, which is covered [[here|Configuring a Jenkins Master External to Cluster#retrieving-a-central-ci-masters-keytab]].
-
 ```
 $ bash install/secrets/generate_secrets.sh
 ```
