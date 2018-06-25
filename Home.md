@@ -79,7 +79,7 @@ $ bash install/secrets/generate_secrets.sh
 
 Once you're done creating the ssh keys, you want to upload the public key you'll be using to beaker: https://beaker.engineering.redhat.com/prefs/#ssh-public-keys
 
-> Ensure you're logged into beaker as the same Kerberos service principal that you're using a keytab for before uploading this key! You can authenticate as the user by using kinit with your keytab prior to going to the beaker web portal.
+> Ensure you're logged into beaker as the same Kerberos service principal that you're using a keytab for before uploading this key! You can authenticate as the user by using kinit with your keytab prior to going to the beaker web portal. For more information on how to correctly set up your Kerberos tickets, you can visit the [[Setting Up Kerberos Guide|https://docs.engineering.redhat.com/display/HAT/Setting+up+Kerberos+correctly]].
 
 ### Running the Installer
 Now that you've configured the playbook to suit your installation needs, it's time to run the installation!
