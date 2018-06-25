@@ -100,5 +100,5 @@ Documentation for the test template lives on the [[Test Template wiki|https://gi
 ### Other Documentation
 Documentation for the library lives on the [[Libraries wiki|https://github.com/RedHat-MultiArch-QE/multiarch-ci-libraries/wiki]]. You can think of the library as the API that the test template calls into to get the resources from the provisioner.
 
-## Support
+# Support
 If you're having trouble with any of the documentation, please email us at multiarch-qe@redhat.com for support.
