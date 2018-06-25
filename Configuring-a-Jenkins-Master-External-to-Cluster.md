@@ -6,6 +6,10 @@ Beyond the OpenShift Jenkins image plugins, you'll need to install these plugins
 4. RedHat CI Plugin
 5. Kubernetes Plugin
 
+## Configuring a Stand-Alone / Central CI Jenkins Master
+1. Retreive your Master's Keytab
+$ scp jenkins@multiarch-qe-jenkins.rhev-ci-vms.eng.rdu2.redhat.com:/etc/jenkins.keytab* .
+
 ## Jenkins Secrets
 In order to run the provisioner, you'll need to the following secrets uploaded as Jenkins credentials:
 1. Kerberos Principal
