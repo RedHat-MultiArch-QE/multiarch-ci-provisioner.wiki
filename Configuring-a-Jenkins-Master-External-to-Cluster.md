@@ -18,37 +18,37 @@ You'll want to use this keytab when adding the Jenkins secrets (shown below), an
 
 ### Jenkins Secrets
 In order to run the provisioner, you'll need to the following secrets uploaded as Jenkins credentials. This can be done in the Jenkins master by selecting `Jenkins > Credentials > global > Add Credentials`.
-1. Kerberos Principal
+#### Kerberos Principal
 The Kerberos principal your keytab belongs to.
 * Name: `redhat-multiarch-qe-krbprincipal`
 * Description: `Kerberos principal that will be used to authenticate to beaker.`
 * Type: `Username & Password`
-2. Kerberos Keytab
+#### Kerberos Keytab
 The keytab file to be used to authenticate the Kerberos principal.
 * Name: `redhat-multiarch-qe-keytab`
 * Description: `Kerberos keytab that will be used to authenticate to beaker.`
 * Type: `File`
-3. SSH Public Key
+#### SSH Public Key
 The SSH keypair that is associated to your Kerberos principal's beaker account.
 * Name: `redhat-multiarch-qe-sshpubkey`
 * Description: `SSH public key that will be used to authenticate to the provisioned resource`
 * Type: `File`
-4. SSH Private Key
+#### SSH Private Key
 The SSH keypair that is associated to your Kerberos principal's beaker account.
 * Name: `redhat-multiarch-qe-sshprivkey`
 * Description: `SSH private key that will be used to authenticate to the provisioned resource`
 * Type: `File`
-5. Kerberos Configuration
+#### Kerberos Configuration
 This file is available in the `install/secrets/krb5` directory.
 * Name: `redhat-multiarch-qe-krbconf`
 * Description: `Kerberos configuration that will be used to authenticate to beaker.`
 * Type: `File`
-6. Beaker Configuration
+#### Beaker Configuration
 This file is available in the `install/secrets/beaker` directory.
 * Name: `redhat-multiarch-qe-bkrconf`
 * Description: `Beaker configuration that will be used to authenticate to beaker.`
 * Type: `File`
-7. Jenkins Slave Credentials
+#### Jenkins Slave Credentials
 These are the credentials the slave can use to login to Jenkins. Typically you use an account with the create and connect node privileges. You can use a token instead of a password, which can be found in Jenkins via `People > user > Configure > Show API Token`.
 * Name: `jenkins-slave-credentials`
 * Description: `Credentials used to connect provisioned slaves to your Jenkins Master.`
@@ -58,12 +58,12 @@ It is recommended that the key pair be used only to connect your Jenkins node to
 
 ### Environment Configuration
 Depending on whether the Jenkins instance is run in an OpenShift cluster, you'll need to override the following variables to connect via JSwarm. You can set these environment variables in the `Jenkins > Manage Jenkins > Configure System` page.
-1. Jenkins Master URL
+#### Jenkins Master URL
 This is just the URL to your Jenkins master. You can copy-paste it from the browser.
 * Name: `JENKINS_MASTER_URL`
 * Description `The URL belonging of the Jenkins master.`
 * Type: `URL`
-2. JSWARM Extra Arguments
+#### JSWARM Extra Arguments
 This is a proxy URL in case your Jenkins master is not directly accessible.
 > You only need to set this environment if your Jenkins environment is running in an OpenShift cluster.
 * Name: `JSWARM_EXTRA_ARGS`
