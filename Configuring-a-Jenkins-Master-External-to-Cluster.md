@@ -4,6 +4,7 @@ Beyond the OpenShift Jenkins image plugins, you'll need to install these plugins
 2. Timestamper
 3. Self-Organizing Swarm Plugin
 4. RedHat CI Plugin
+5. Kubernetes Plugin
 
 ## Jenkins Secrets
 In order to run the provisioner, you'll need to the following secrets uploaded as Jenkins credentials:
@@ -39,12 +40,13 @@ In order to run the provisioner, you'll need to the following secrets uploaded a
 It is recommended that the key pair be used only to connect your Jenkins node to the provisioned host.
 
 ## Cinch Configuration
-Depending on whether the Jenkins instance is run in an OpenShift cluster, you'll need to override the following variables to connect via JSwarm.
+Depending on whether the Jenkins instance is run in an OpenShift cluster, you'll need to override the following variables to connect via JSwarm. You can set these environment variables in the `Jenkins > Manage Jenkins > Configure System` page.
 1. Jenkins Master URL
 * Name: `JENKINS_MASTER_URL`
 * Description `The URL belonging of the Jenkins master.`
 * Type: `URL`
 2. JSWARM Extra Arguments
+> *Note* You only need to set this environment if your Jenkins environment is running in an OpenShift cluster.
 * Name: `JSWARM_EXTRA_ARGS`
 * Description: `In the case of running Jenkins in an OpenShift cluster, you'll first want to expose the JNLP port by creating a route object for the JNLP service. From there, this should be set to '-tunnel routeURL'.`
 * Type: `JSWARM Parameters`
