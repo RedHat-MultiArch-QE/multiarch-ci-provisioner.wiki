@@ -72,11 +72,12 @@ This is a proxy URL in case your Jenkins master is not directly accessible.
 ### OpenShift Configuration
 
 #### OpenShift Service Account
-The OpenShift service account used to run the provisioner container image needs to have permission to run containers as root. This can be done by giving the service account access to the OpenShift `anyuid` SCC. In a full install, the Jenkins service account is given these elevated privileges. The step that must be done beyond this in Jenkins is to ensure that the OpenShift oauth token being used to connect to the OpenShift cluster is the Jenkins service account token. The command to get this token from your OpenShift cluster is shown below:
+The OpenShift service account used to run the provisioner container image needs to have permission to run containers as root. This can be done by giving the service account access to the OpenShift `anyuid` SCC. In a full install, the Jenkins service account is given these elevated privileges. The step that must be done beyond this in Jenkins is to ensure that the OpenShift service account token being used to connect to the OpenShift cluster is the Jenkins service account token. The command to get this token from your OpenShift cluster is shown below:
 ```
 oc serviceaccounts get-token jenkins
 ```
 Once you have this token you should add it in Jenkins credentials as you did above for the Kerberos principal.
+> **Important** In the Jenkins secret menu, you want to select `Secret Text`.
 
 #### Configuring the Kubernetes Plugin
 The last step is to configure your Jenkins master to talk to your OpenShift instance. You can do this by going to `Manage Jenkins > Configure System` and scrolling down to the `Cloud` section. Here you hit `Add a New Cloud > Kubernetes` and populate the following.
