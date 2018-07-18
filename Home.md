@@ -84,11 +84,17 @@ Once you're done creating the ssh keys, you want to upload the public key you'll
 
 ### Running the Installer
 Now that you've configured the playbook to suit your installation needs, it's time to run the installation!
+> In order to run Ansible on Fedora 28, you must install `python2` or set the `ansible_python_interpreter` to `/usr/bin/python3`.
+The commands to run the installation are shown below. These commands expect that the user can authenticate to the target host via public key authentication. If public key authentication is not set up, you can modify the `ansible-playbook` line below to read `$ ansible-playbook -K -k -i [inventory-file-name] install.yml` to prompt for an SSH password.
 ```
 $ cd install/ansible
 $ ansible-playbook -K -i [inventory-file-name] install.yml
 ```
-Now just follow the steps for the provisioner install until it completes. Your provisioning cluster should install without errors. The console should be available at `https://hostname:8443/console`. To login to the console, you can use the default account with username `developer` and password `developer`. The password can actually be any set of characters. From here you should find your Jenkins pod is installed in project redhat-multiarch-qe and has a service address like `https://jenkins-redhat-multiarch-qe.[ip-address].xip.io`. The login credentials for the Jenkins environment are the same as the the OpenShift console. For more information on your cluster, you can visit the [[Origin OC Cluster Up/Down Documentation|https://github.com/openshift/origin/blob/master/docs/cluster_up_down.md]]. Happy testing!
+Now just follow the steps for the provisioner install until it completes. Your provisioning cluster should install without errors. After the playbook completes, the console should be available at `https://hostname:8443/console`. To login to the console, you can use the default account with username `developer` and password `developer`. The password can actually be any set of characters.
+
+After a short while, the Jenkins pod should also become available. It usually takes some time for the Jenkins pod to build and deploy, so don't be surprised if it's not immediately accessible. It can take upwards of 10-15 minutes depending on the capabilities of the host system.
+
+Once it's ready, you should find that your Jenkins pod is installed in project redhat-multiarch-qe and has a service address like `https://jenkins-redhat-multiarch-qe.[ip-address].xip.io`. The login credentials for the Jenkins environment are the same as the the OpenShift console. For more information on your cluster, you can visit the [[Origin OC Cluster Up/Down Documentation|https://github.com/openshift/origin/blob/master/docs/cluster_up_down.md]]. Happy testing!
 
 ## Running Your First Multi-Arch Test
 Now that you've installed the provisioner, you should be ready to use the environment to run multi-arch tests. By default, the provisioner installs the [[multiarch-ci-test-template|https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki]] on a Jenkins pod in your environment. To run it for the first time, you can simplly log in to the Jenkins environment, route to the job, and hit `Scan Multibranch Pipeline Now`. This will kick off your first multi-arch test!
