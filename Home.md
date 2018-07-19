@@ -84,7 +84,7 @@ Once you're done creating the ssh keys, you want to upload the public key you'll
 
 ### Running the Installer
 Now that you've configured the playbook to suit your installation needs, it's time to run the installation!
-> In order to run Ansible on a Fedora 28 target host, you must install `python2` or set the `ansible_python_interpreter` to `/usr/bin/python3` on the target host before running the installer.
+> In order to run Ansible on a Fedora 28 target host, you must install `python2` or set the `ansible_python_interpreter` to `/usr/bin/python3` on the target host before running the installer. Additionally, docker version `1.12.1-56` is incompatible with the installer (and is default on Fedora 28), so you'll want to either upgrade or downgrade before starting.
 
 The commands to run the installation are shown below. These commands expect that the user can authenticate to the target host via public key authentication. If public key authentication is not set up, you can modify the `ansible-playbook` line below to read `$ ansible-playbook -K -k -i [inventory-file-name] install.yml` to prompt for an SSH password.
 ```
