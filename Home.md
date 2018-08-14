@@ -1,6 +1,6 @@
 The RedHat Multi-Arch QE provisioner project is an effort to provide Jenkins CI users with an easy way build and test packages across all architectures. It is meant to go hand in hand with the multiarch-test-template project so that users can get up and running with their tests quickly. Currently, this project is only expected to work in RedHat's internal environment, we are making active progress towards supporting general usage.
 
-> This documentation describes installation and usages for the Multi-Arch CI Provisioner version v1.0. This page will always target the latest release.
+> This documentation describes installation and usages for the Multi-Arch CI Provisioner version v1.1. This page will always target the latest release.
 
 ## Getting Started
 The Multi-Arch CI Provisioner project supports a variety of usages. For that reason we have designed the installation playbook to be flexible enough to meet most needs. Outlined below are the basic options for installation, and in which environments they are supported.
@@ -73,7 +73,6 @@ Additionally, if you are planning to connect this provisioning cluster to a Jenk
 > Should your Kerberos principal name have '/' characters in its file name, you'll need to create a directory for all levels left of the '/'s. For example, a file called `jenkins/multi-arch/qe/keytab.keytab` would live in `credentials/jenkins/multi-arch/qe/keytab.keytab`.
 
 To help with this step, there is a shell script you can run to generate a keytab and a keypair.
-*Note* This install script does not correctly handle the creation of the directory structure for Kerberos principal names with '/'s. (See the note above on how to fix this).
 ```
 $ bash install/secrets/generate_secrets.sh
 ```
