@@ -81,10 +81,14 @@ Now that you've configured the playbook to suit your installation needs, it's ti
 > In order to run Ansible on a Fedora 28 target host, you must install `python2` or set the `ansible_python_interpreter` to `/usr/bin/python3` on the target host before running the installer. Additionally, docker version `1.12.1-56` is incompatible with the installer (and is default on Fedora 28), so you'll want to either upgrade or downgrade before starting.
 
 The commands to run the installation are shown below. These commands expect that the user can authenticate to the target host via public key authentication. If public key authentication is not set up, you can modify the `ansible-playbook` line below to read `$ ansible-playbook -K -k -i [inventory-file-name] install.yml` to prompt for an SSH password.
+> The `ansible-playbook` command assumes that you are running as a user with SSH privileges into the host you're connecting to. If you're using the default.inventory file, you may need to use the `$ ansible-playbook --connection=local -K -i [inventory-file-name] install.yml` to avoid making an unnecessary SSH connection.
+
+> Additionally, if you're running as root, you can omit the `-K` since since you do not need to be prompted for elevated privileges.
 ```
 $ cd install/ansible
 $ ansible-playbook -K -i [inventory-file-name] install.yml
 ```
+
 Now just follow the steps for the provisioner install until it completes. Your provisioning cluster should install without errors. After the playbook completes, the console should be available at `https://hostname:8443/console`. To login to the console, you can use the default account with username `developer` and password `developer`. The password can actually be any set of characters.
 
 After a short while, the Jenkins pod should also become available. It usually takes some time for the Jenkins pod to build and deploy, so don't be surprised if it's not immediately accessible. It can take upwards of 10-15 minutes depending on the capabilities of the host system.
