@@ -21,7 +21,7 @@ The first step to using the Multi-Arch CI Provisioner is installing the prerequi
 $ sudo yum install ansible git -y
 $ git clone https://github.com/Redhat-MultiArch-QE/multiarch-ci-provisioner
 $ cd multiarch-ci-provisioner
-$ git checkout v1.0
+$ git checkout v1.1
 ```
 ### Configuring the Installation Playbook
 #### Installation Options
