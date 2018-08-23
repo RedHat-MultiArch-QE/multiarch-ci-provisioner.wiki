@@ -5,13 +5,11 @@ The RedHat Multi-Arch QE provisioner project is an effort to provide Jenkins CI 
 ## Getting Started
 The Multi-Arch CI Provisioner project supports a variety of usages. For that reason we have designed the installation playbook to be flexible enough to meet most needs. Outlined below are the basic options for installation, and in which environments they are supported.
 
-There are three main options for installation:
-1. Installation of a new single-node OpenShift cluster.
-> Supports x86_64 hosts running Fedora, RHEL 7 or CentOS 7.
-2. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance.
+There are two main options for installation:
+1. Installation of a new single-node OpenShift cluster capable of running the provisioning container.
+> Supports x86_64 hosts running Fedora, RHEL 7 or CentOS 7. It is recommended that cluster host or VM has at least 4GB of available RAM, 2 vCPUs, and 20GB of available disk space.
+2. Installation of the provisioning container and a Jenkins master container pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance.
 > Supports x86_64 clusters internal to RedHat only.
-3. Installation of a Jenkins master pre-configured to support provisioning multi-arch slaves from RedHat's beaker instance on a new single-node OpenShift cluster.
-> Supports x86_64 hosts running Fedora, RHEL 7, or CentOS 7 internal to RedHat only.
 
 Additionally, a cluster with Jenkins master and provisioner installed can be connected to a Jenkins master external to the cluster to enable it to provision multi-arch slaves from RedHat's beaker instance.
 Instructions for doing this are described in [[Configuring a Jenkins Master External to Cluster]].
@@ -36,14 +34,11 @@ deploy_cluster: true
 # For multiarch-qe provisioner deployment
 deploy_provisioner: true
 ```
-##### Installing a Single Node OpenShift Cluster Only
-If you just want to install a single node OpenShift cluster without deploying the provisioner, you should set `deploy_cluster` to `true` and `deploy_provisioner` to false.
+##### Full Installation
+If you just want to install a new single-node OpenShift cluster and install the container capable of multi-arch provisioning on it, you should set `deploy_cluster` to `true` and `deploy_provisioner` to true.
 
 ##### Installing Jenkins Master with Multi-Arch Provisioning on an Existing Cluster
 If you want to install the provisioning environment on an existing OpenShift cluster, you should set `deploy_cluster` to `false` and `deploy_provisioner` to `true`.
-
-##### Full Installation
-For a full installation, both variables should be set to `true`. This will create a new single-node OpenShift cluster, and install the Jenkins master capable of multi-arch provisioning on it.
 
 #### Setting the target host(s)
 The first step to running the provisioner is to set the target host(s) for your play. Hosts are consumed as an [[Ansible inventory file|https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html]]. We provide a default inventory file by default at `install/ansible/default.inventory`.
