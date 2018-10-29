@@ -165,7 +165,7 @@ git clone --depth 1 --branch v1.2.1 https://github.com/RedHat-MultiArch-QE/multi
 ```
 bash multiarch-ci-provisioner/utils/build_validating_string_parameter_plugin.sh
 ```
-3. In the Jenkins UI, navigate to `Manage Jenkins > Manage Plugins > Advanced`
+3. In the Jenkins UI, navigate to `Manage Jenkins > Manage Plugins > Advanced`.
 4. Select browse and navigated to the created validating string parameter plugin. It should be available at `multiarch-ci-provisioner/utils/plugins/validating-string-parameter-2.4.hpi`.
 5. Hit upload to install the plugin.
 6. Restart your Jenkins master to finish installation. This can be done using `Restart Safely > Yes` in the Jenkins UI.
