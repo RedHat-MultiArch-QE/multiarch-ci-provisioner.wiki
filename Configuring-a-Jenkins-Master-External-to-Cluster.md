@@ -10,6 +10,7 @@ Beyond the pre-installed Jenkins plugins, you'll need to install these to be abl
 
 ### Optional Plugins
 6. Validating String Parameter Plugin
+
 This plugin is only needed if you plan on running tests based on the Test Template v1.2.1 or above. Since the plugin is not included in the default set of plugins available to Central CI images, you'll have to build it using the instructions below.
 
 ### All Plugins
