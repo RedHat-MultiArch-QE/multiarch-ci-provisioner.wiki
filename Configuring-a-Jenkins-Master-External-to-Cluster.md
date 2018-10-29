@@ -156,5 +156,19 @@ Leave these blank, as they will be populated by the multiarch-ci-libraries at ru
 #### The Last Step
 Make sure to save your configuration by hitting `Save` or `Apply` at the bottom of the page.
 
+## Installing the Validating String Parameter Plugin on a Central CI Jenkins Master
+1. In a terminal window, clone down the latest version of the multiarch-ci-provisioner.
+```
+git clone --depth 1 --branch v1.2.1 https://github.com/RedHat-MultiArch-QE/multiarch-ci-provisioner
+```
+2. Run the validating string parameter plugin build script. Please *note* that this requires root or sudo privileges.
+```
+bash multiarch-ci-provisioner/utils/build_validating_string_parameter_plugin.sh
+```
+3. In the Jenkins UI, navigate to `Manage Jenkins > Manage Plugins > Advanced`
+4. Select browse and navigated to the created validating string parameter plugin. It should be available at `multiarch-ci-provisioner/utils/plugins/validating-string-parameter-2.4.hpi`.
+5. Hit upload to install the plugin.
+6. Restart your Jenkins master to finish installation. This can be done using `Restart Safely > Yes` in the Jenkins UI.
+
 ## Troubleshooting Issues
 Most issues that will be encountered between your Jenkins master and your provisioning cluster will be logged. You can find this log in Jenkins by going to `Manage Jenkins > Configure System > System Log > All Jenkins Logs`.
