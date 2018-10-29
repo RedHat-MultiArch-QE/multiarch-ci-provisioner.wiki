@@ -1,10 +1,19 @@
 ## Jenkins Plugin Dependencies
 Beyond the pre-installed Jenkins plugins, you'll need to install these to be able to connect to the provisioner and provisioned slaves.
+
+### Required Plugins
 1. AnsiColor
 2. Timestamper
 3. Self-Organizing Swarm Plugin
 4. RedHat CI Plugin
 5. Kubernetes Plugin
+
+### Optional Plugins
+6. Validating String Parameter Plugin
+This plugin is only needed if you plan on running tests based on the Test Template v1.2.1 or above. Since the plugin is not included in the default set of plugins available to Central CI images, you'll have to build it using the instructions below.
+
+### All Plugins
+A full list of plugins from the Multi-Arch QE Jenkins instance can be found [here](https://github.com/RedHat-MultiArch-QE/multiarch-ci-provisioner/blob/master/s2i/jenkins/master/2.121.3-central-ci-master-plugins.txt).
 
 ## Configuring a Stand-Alone / Central CI Jenkins Master
 ### Retrieving A Central CI Master's Keytab
