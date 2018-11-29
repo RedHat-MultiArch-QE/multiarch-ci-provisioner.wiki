@@ -10,10 +10,10 @@ Beyond the pre-installed Jenkins plugins, you'll need to install these to be abl
 
 ### Optional Plugins
 6. Validating String Parameter Plugin
+> This plugin is only needed if you plan on running tests based on the Test Template v1.2.1 or above. Since the plugin is not included in the default set of plugins available to Central CI images, you'll have to build it using the instructions [below](https://github.com/RedHat-MultiArch-QE/multiarch-ci-provisioner/wiki/Configuring-a-Jenkins-Master-External-to-Cluster#installing-the-validating-string-parameter-plugin-on-a-central-ci-jenkins-master).
 
-This plugin is only needed if you plan on running tests based on the Test Template v1.2.1 or above. Since the plugin is not included in the default set of plugins available to Central CI images, you'll have to build it using the instructions [below](https://github.com/RedHat-MultiArch-QE/multiarch-ci-provisioner/wiki/Configuring-a-Jenkins-Master-External-to-Cluster#installing-the-validating-string-parameter-plugin-on-a-central-ci-jenkins-master).
-
-7. Version v1.2.1 also adds the Email Extension Plugin. Directions on how to use and configure it for usage with the test template are available [here](https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki/Emailing-Results).
+7. Email Extension Plugin
+> Version v1.2.1 also adds the Email Extension Plugin. Directions on how to use and configure it for usage with the test template are available [here](https://github.com/RedHat-MultiArch-QE/multiarch-ci-test-template/wiki/Emailing-Results).
 
 ### All Plugins
 A full list of plugins from the Multi-Arch QE Jenkins instance can be found [here](https://github.com/RedHat-MultiArch-QE/multiarch-ci-provisioner/blob/master/s2i/jenkins/master/2.121.3-central-ci-master-plugins.txt).
