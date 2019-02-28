@@ -5,7 +5,7 @@ Before you can run the upgrade playbook, you'll need to make sure that your clon
 ```
 $ cd multiarch-ci-provisioner
 $ git fetch origin --tags
-$ git checkout v1.2.1
+$ git checkout v1.2.2
 ```
 
 ### Running the Upgrade
